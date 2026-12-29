@@ -56,6 +56,7 @@ ul,ol{margin:0 0 10px;padding-left:1.4em}li{margin-bottom:6px}
 .wq{padding:12px 0;border-bottom:1px solid var(--line)}.wq:last-child{border:0}.wq p{margin-bottom:8px}.wq .seg{margin:0}.wq .seg button{padding:0 2px;font-size:min(.8125rem,3.7vw)}
 table{border-collapse:collapse;width:100%;font-size:1rem;font-variant-numeric:tabular-nums}
 td,th{border-bottom:1px solid var(--line);padding:8px 2px;text-align:left;vertical-align:top;line-height:1.5}tr:last-child td,tr:last-child th{border-bottom:0}.n{text-align:right;white-space:nowrap}
+.gr{padding:12px 0;border-bottom:1px solid var(--line)}.gr:first-child{padding-top:0}.gr:last-child{border:0;padding-bottom:0}.gr p{margin:0 0 8px}.gr .seg{margin:0}.gr .seg button{padding:0 4px;font-size:min(.8125rem,3.6vw)}
 label.in{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px;margin:8px 0}label.in span{flex:1 1 7em}.only{font-weight:700;margin:0 0 12px}
 input[type=text]{width:104px;min-height:46px;font-size:1rem;font-family:inherit;text-align:right;border:1px solid var(--muted);border-radius:8px;background:var(--bg);color:var(--text);padding:4px 10px}
 textarea{display:block;width:100%;min-height:150px;font-size:1rem;line-height:1.7;font-family:inherit;border:1px solid var(--muted);border-radius:8px;background:var(--card);color:var(--text);padding:10px;resize:none;overflow:hidden}
@@ -122,3 +123,4 @@ main:has(.sw){overflow-x:hidden;touch-action:pan-y pinch-zoom}
 :is(#v,#ab) .kka label.in{flex-wrap:wrap}:is(#v,#ab) .kka label.in>span{flex:1 1 7em}:is(#v,#ab) .kka label.in input,:is(#v,#ab) .kka label.in select{flex:0 1 auto;width:min(12em,100%);margin-left:auto;min-width:0}:is(#v,#ab) label.in select:disabled{color:var(--text);opacity:1}select.good{border:2px solid var(--main)}select.ng{border:2px solid var(--ng)}
 .kh{margin:18px 0 8px;font-size:1rem;font-weight:700}
 .go.tap{display:inline-flex;align-items:center;min-height:44px}
+details.src{padding-top:4px;padding-bottom:4px}.src ul{list-style:none;margin:0 0 10px;padding:0}.src li{padding:8px 0;border-top:1px solid var(--line);font-size:.9375rem;line-height:1.5}.src li>span{display:block;padding-left:1em}.src li>span a{display:inline-block;padding:7px 0;font-size:.875rem}
