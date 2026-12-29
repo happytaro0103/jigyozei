@@ -93,7 +93,7 @@ details{margin-top:12px}summary{color:var(--main);min-height:44px;line-height:44
 .step{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin:10px 0 0}.step button{background:var(--soft);width:50px;min-height:46px;flex:none;border:1px solid var(--main);border-radius:10px;color:var(--main);font-size:22px;text-align:center;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .step input{font:inherit;font-size:max(16px,min(1.05rem,22px));font-weight:700;color:var(--text);background:var(--bg);border:1px solid var(--muted);border-radius:8px;min-height:46px;flex:0 1 52px;width:52px;min-width:0;padding:4px 2px;text-align:center}.step span{flex:none;font-size:min(1rem,18px)}
 .it .rng{text-align:right}.rng:empty{display:none}
-.sh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}.sh .m{margin:0}
+.sh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}.sh .m{margin:0}.nf small{display:block;font-size:.8125rem;font-weight:400;color:var(--muted)}
 
 .seg button,.seg span{min-height:44px}
 .seg.t{flex-wrap:wrap}.seg.t button{flex:1 0 auto;padding:0 8px;font-size:.8125rem}
