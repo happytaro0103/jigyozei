@@ -39,5 +39,13 @@ const Ans = (() => {
     if(!t && tm){ clearInterval(tm); tm = 0; }
   };
   if(vv){ fit(); for(const n of ['resize', 'scroll']) vv.addEventListener(n, fit); B.addEventListener('focusin', () => { if(!wr()) return; if(!tm){ t0 = Date.now(); tm = setInterval(fit, 100); } fit(); }); B.addEventListener('focusout', () => setTimeout(fit, 50)); }
-  return { set, one, to, count, box: B, onShut: f => { shut = f; } };
+  // 問いごとの欄。hs：問いの見出し（['⑴','⑵'] か ['問1','問2']）。記録は、見出しを付けた1つの答案のまま（採点も同じ）。欄の中の行が見出しと同じ形で始まるときは、頭に「・」を付けて区別する
+  const Z = n => `[${n}${String.fromCharCode(0xff10 + +n)}]`, kd = h => h[0] === '問', hd = (h, n) => RegExp('^\\s*' + (kd(h) ? `問\\s*${n}` : `(?:[${n === '[1-9１-９]' ? '⑴-⑼' : h}]|[(（]${n}[)）])`)), any = h => hd(h, '[1-9１-９]'), num = h => String(kd(h) ? +h.slice(1) : h.charCodeAt(0) - 0x2473);
+  const cut = (s, hs) => { const o = hs.map(() => []); let k = 0; const R = hs.map(h => hd(h, Z(num(h)))), A = any(hs[0]); (s || '').split('\n').forEach(l => { const i = R.findIndex(r => r.test(l)); if(i >= 0){ k = i; l = l.replace(R[i], '').replace(/^[ 　]/, ''); } else if(l[0] === '・' && A.test(l.slice(1))) l = l.slice(1); if(i >= 0 || o[k].length || l) o[k].push(l); }); return o.map(a => a.join('\n')); };
+  const paste = (v, hs) => v.some(x => x.trim()) ? hs.map((h, i) => h + '　' + v[i].split('\n').map((l, j) => j && any(h).test(l) ? '・' + l : l).join('\n')).join('\n') : '';
+  const boxes = () => [...B.querySelectorAll('[data-h]')], heads = () => boxes().map(t => t.dataset.h);
+  const parts = { cut, paste, join: () => paste(boxes().map(t => t.value), heads()), fill: s => cut(s, heads()).forEach((v, i) => { boxes()[i].value = v; }), html: (hs, s, w) => cut(s, hs).map((v, i) => `<div class="wq"><p class="m">${hs[i]}の${w}</p><textarea id="w${i}" data-w="${i}" data-h="${hs[i]}" maxlength="${Math.floor(19000 / hs.length)}" aria-label="${hs[i]}の${w}">\n${v.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</textarea></div>`).join('') };
+  // 欄を押すと、問題文をその問いまで動かす。⑴は、「問1」の行より後にあるものを問いとみる
+  B.addEventListener('focusin', e => { const t = e.target, h = t.dataset.h; if(h) setTimeout(() => { const m = $('#main'), a = [...m.querySelectorAll('.intro p,.doc p')], x = e => e.textContent.trim(), from = kd(h) ? 0 : a.map(e => /^問\d/.test(x(e))).lastIndexOf(true) + 1, l = a.slice(from).filter(e => x(e).startsWith(h)), p = kd(h) ? l.at(-1) : l[0]; if(p && document.activeElement === t) m.scrollTop += p.getBoundingClientRect().top - m.getBoundingClientRect().top - 16; }, 380); });
+  return { parts, set, one, to, count, box: B, onShut: f => { shut = f; } };
 })();
