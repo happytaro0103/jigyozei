@@ -26,7 +26,18 @@ const Ans = (() => {
   // その間は欄を1行だけにし（ans.css の body.kb）、いま書いている行を見せる。行の位置は、同じ幅の見えない写しで測る
   const line = () => { const t = document.activeElement; if(!document.body.classList.contains('kb') || !t || t.tagName !== 'TEXTAREA' || !B.contains(t)) return; const c = getComputedStyle(t), d = document.createElement('div'), e = document.createElement('span'); d.style.cssText = `position:fixed;left:-9999px;top:0;visibility:hidden;white-space:pre-wrap;overflow-wrap:${c.overflowWrap};word-break:${c.wordBreak};box-sizing:content-box;width:${t.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight)}px;font:${c.font};letter-spacing:${c.letterSpacing};line-height:${c.lineHeight}`; e.textContent = t.value.slice(t.selectionEnd) || '.'; d.append(t.value.slice(0, t.selectionEnd), e); document.body.append(d); const h = parseFloat(c.lineHeight); t.scrollTop = Math.round((e.getClientRects()[0].top - d.getBoundingClientRect().top) / h) * h; d.remove(); };
   document.addEventListener('selectionchange', () => requestAnimationFrame(line)); B.addEventListener('input', () => requestAnimationFrame(line));
-  let last = null; const vv = window.visualViewport, fit = () => { const on = !!vv && B.contains(document.activeElement) && document.activeElement.tagName === 'TEXTAREA' && innerHeight - vv.height > 120 && vv.scale < 1.05; document.body.classList.toggle('kb', on); document.body.style.bottom = on ? innerHeight - vv.height + 'px' : ''; if(on){ last = document.activeElement; scrollTo(0, 0); line(); } else if(last){ const t = last; last = null; setTimeout(() => { t.scrollTop = 0; if(t.isConnected) B.scrollTop += t.getBoundingClientRect().top - B.getBoundingClientRect().top - 44; }, 100); } };   // 閉じたら、書いていた欄を見せる
-  if(vv) vv.addEventListener('resize', fit); B.addEventListener('focusin', () => setTimeout(fit, 300)); B.addEventListener('focusout', () => setTimeout(fit, 50));
+  // iPhone では、キーボードが出たことの知らせが来なかったり、innerHeight も一緒に縮んだり、後から画面が上へずれたりする。
+  // そこで、書いている間は見えている範囲（visualViewport）を続けて調べ、画面をいつもその範囲に合わせる。比べる高さは、書いていないときの高さ
+  let last = null, tm = 0, t0 = 0, kbH = 0; const vv = window.visualViewport, full = {}, st = document.body.style, touch = matchMedia('(pointer:coarse)');
+  const wr = () => { const t = document.activeElement; return t && t.tagName === 'TEXTAREA' && B.contains(t) ? t : null; };
+  const fit = () => {
+    const t = wr(), w = innerWidth, h = vv.height, z = vv.scale < 1.05; if(!t && !last && z) full[w] = Math.max(full[w] || 0, h);
+    const gap = (full[w] || innerHeight) - h, real = z && gap > 120, soon = touch.matches && Date.now() - t0 < 1200, on = !!t && z && (real || soon), was = document.body.classList.contains('kb'); if(on && real) kbH = gap;
+    document.body.classList.toggle('kb', on);
+    if(on){ const g = real ? h : h - (kbH || h * .5), y = Math.max(0, vv.offsetTop) + 'px', x = g + 'px'; last = t; if(st.top !== y) st.top = y; if(st.height !== x){ st.height = x; st.bottom = 'auto'; } if(!was) line(); }   // soon：キーボードが出きる前に、先に縮めておく
+    else { st.top = st.height = st.bottom = ''; if(was){ scrollTo(0, 0); const e = t || last; e.style.height = 'auto'; e.style.height = e.scrollHeight + 2 + 'px'; } if(!t && last){ const e = last; last = null; setTimeout(() => { e.scrollTop = 0; if(e.isConnected && !wr()) B.scrollTop += e.getBoundingClientRect().top - B.getBoundingClientRect().top - 44; }, 100); } }   // 閉じたら、書いていた欄を見せる
+    if(!t && tm){ clearInterval(tm); tm = 0; }
+  };
+  if(vv){ fit(); for(const n of ['resize', 'scroll']) vv.addEventListener(n, fit); B.addEventListener('focusin', () => { if(!wr()) return; if(!tm){ t0 = Date.now(); tm = setInterval(fit, 100); } fit(); }); B.addEventListener('focusout', () => setTimeout(fit, 50)); }
   return { set, one, to, count, box: B, onShut: f => { shut = f; } };
 })();
