@@ -126,3 +126,4 @@ main:has(.sw){overflow-x:hidden;touch-action:pan-y pinch-zoom}
 .go.tap{display:inline-flex;align-items:center;min-height:44px}
 details.src{padding-top:4px;padding-bottom:4px}.src ul{list-style:none;margin:0 0 10px;padding:0}.src li{padding:8px 0;border-top:1px solid var(--line);font-size:.9375rem;line-height:1.5}.src li>span{display:block;padding-left:1em}.src li>span a{display:inline-block;padding:7px 0;font-size:.875rem}
 .pn i{flex:0 1 18px}.pn .c{flex:0 1 40px}.pb{padding-top:4px}
+.go1 .btn{margin-top:4px;padding:8px 1px;text-wrap:balance}.go1~.way{margin:14px 0 0}.go1~.tip{margin:10px 0 0}
