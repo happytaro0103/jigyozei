@@ -3,14 +3,16 @@
 'use strict';
 const Ans = (() => {
   const $ = s => document.querySelector(s), S = document.createElement('section'); S.id = 'asheet'; S.hidden = true; S.setAttribute('aria-label', '答え');
-  S.innerHTML = `<div class="ah"><button class="gp" type="button"><i></i></button><b id="at"></b><span class="m" id="ac"></span><button class="tx" id="aj" data-act="ajump" hidden></button><span id="am"></span><button class="btn sub" id="ao" type="button">答えを入れる</button><span id="ae"></span></div>
+  S.innerHTML = `<div class="ah"><button class="gp" type="button"><i></i></button><b id="at"></b><span class="m" id="ac"></span><button class="tx" id="aj" data-act="ajump" hidden></button><button class="btn sub" id="ao" type="button">答えを入れる</button></div>
 <div class="ar"><button class="btn sub" data-act="amove:-1" aria-label="前の答えの欄">‹</button><div id="ab"></div><button class="btn sub" data-act="amove:1" aria-label="次の答えの欄">›</button></div>`;
   document.querySelector('#act').before(S);
   const B = $('#ab'), H = $('.ah'), G = $('.gp'); let size = 'min', key = '', hold = false, shut = () => {};
   const isOne = () => S.classList.contains('as-one');
   const paint = one => { S.className = 'as-' + (one ? 'one' : size); const open = one || size !== 'min'; G.setAttribute('aria-expanded', open); G.setAttribute('aria-label', open ? '答えの欄をたたむ' : '答えの欄を開く'); };
-  // o：{ key: 問題の名前（変わったら size に戻す）, size, t: 見出し, html: 中身, act: 右上のボタン, open: 開くボタンの名前, mv: 1回分を通すときの、前と次の問題 [[画面, 名前], …]。端は空 }。なければ隠す
-  function set(o){ S.hidden = !o; if(!o){ B.innerHTML = key = ''; return; } const y = B.scrollTop, same = o.key === key; if(!same){ key = o.key; if(!hold) size = o.size; } hold = false; $('#am').innerHTML = o.mv ? o.mv.map((m, i) => `<button class="btn sub" data-act="${m ? 'amv:' + m[0] : ''}" aria-label="${i ? '次' : '前'}の問題${m ? '（' + m[1] + '）' : ''}"${m ? '' : ' disabled'}>${'‹›'[i]}</button>`).join('') : ''; $('#at').textContent = o.t; $('#ae').innerHTML = o.act || ''; $('#ao').textContent = o.open || '答えを入れる'; $('#ac').textContent = ''; B.innerHTML = o.html; paint(); B.scrollTop = same ? y : 0; }
+  // o：{ key: 問題の名前（変わったら size に戻す）, size, t: 見出し, html: 中身, open: 開くボタンの名前 }。なければ隠す
+  function set(o){ S.hidden = !o; if(!o){ B.innerHTML = key = ''; return; } const y = B.scrollTop, same = o.key === key; if(!same){ key = o.key; if(!hold) size = o.size; } hold = false; $('#at').textContent = o.t; $('#ao').textContent = o.open || '答えを入れる'; $('#ac').textContent = ''; B.innerHTML = o.html; paint(); B.scrollTop = same ? y : 0; }
+  // 下のメニューの所に出すボタン（#act に入れる）。mv：1回分を通すときの、前と次の問題 [[画面, 名前], …]。端は空。at：何問目か。act：最後の問題で、「次の問題」の代わりに出すボタン
+  const bar = (mv, at, act) => { if(!mv) return act || ''; const b = i => `<button class="btn sub" data-act="${mv[i] ? 'amv:' + mv[i][0] : ''}" aria-label="${i ? '次' : '前'}の問題${mv[i] ? '（' + mv[i][1] + '）' : ''}"${mv[i] ? '' : ' disabled'}>${i ? '次の問題 ›' : '‹ 前の問題'}</button>`; return `<div class="row mvr">${b(0)}${act || `<span class="m">${at}</span>${b(1)}`}</div>`; };
   // e：電卓で入れている欄。jump：「問題の①を見る」の文字
   function one(e, jump){ B.querySelectorAll('.cur').forEach(x => x.classList.remove('cur')); const l = e && B.contains(e) && e.closest('label'); if(!l) return isOne() && paint(); l.classList.add('cur'); $('#aj').textContent = jump || ''; $('#aj').hidden = !jump; const a = [...B.querySelectorAll('label.in')], n = a.indexOf(l), b = S.querySelectorAll('.ar>.btn'); b.forEach((x, i) => { x.hidden = a.length < 2; x.disabled = !a[n + (i ? 1 : -1)]; }); paint(true); }
   const to = s => { if(isOne()) shut(); size = s; paint(); }, count = t => { $('#ac').textContent = t; };
@@ -47,5 +49,5 @@ const Ans = (() => {
   const parts = { cut, paste, join: () => paste(boxes().map(t => t.value), heads()), fill: s => cut(s, heads()).forEach((v, i) => { boxes()[i].value = v; }), html: (hs, s, w) => cut(s, hs).map((v, i) => `<div class="wq"><p class="m">${hs[i]}の${w}</p><textarea id="w${i}" data-w="${i}" data-h="${hs[i]}" maxlength="${Math.floor(19000 / hs.length)}" aria-label="${hs[i]}の${w}">\n${v.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</textarea></div>`).join('') };
   // 欄を押すと、問題文をその問いまで動かす。⑴は、「問1」の行より後にあるものを問いとみる
   B.addEventListener('focusin', e => { const t = e.target, h = t.dataset.h; if(h) setTimeout(() => { const m = $('#main'), a = [...m.querySelectorAll('.intro p,.doc p')], x = e => e.textContent.trim(), from = kd(h) ? 0 : a.map(e => /^問\d/.test(x(e))).lastIndexOf(true) + 1, l = a.slice(from).filter(e => x(e).startsWith(h)), p = kd(h) ? l.at(-1) : l[0]; if(p && document.activeElement === t) m.scrollTop += p.getBoundingClientRect().top - m.getBoundingClientRect().top - 16; }, 380); });
-  return { hold: () => { hold = true; }, parts, set, one, to, count, box: B, onShut: f => { shut = f; } };
+  return { bar, hold: () => { hold = true; }, parts, set, one, to, count, box: B, onShut: f => { shut = f; } };
 })();
