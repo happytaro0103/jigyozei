@@ -32,7 +32,7 @@
 const DATA = { sub: {}, fields: [], f: {}, intro: [], past: [] };   // sub:科目の名前と文  fields:分野の一覧  f:分野ごとの中身  intro:「はじめに」  past:過去問（1回分ずつ）
 const MK = {
   // 分野の総合問題。w（理論の問題）から作ったものと、s を、この順に並べる。目安の時間は、答えの例の字数から出す（1分に30字ほど）
-  sogo: D => [...(D.w || []).map(p => ({ id: p.id, t: '理論　' + p.t, mins: Math.max(5, Math.round(p.a.reduce((n, x) => n + x.x.replace(/\*\*|（[^（）]*[法令則知]第?[^（）]*）/g, '').length, 0) / 30)), text: '<h3>答えること</h3>' + p.a.map((x, i) => `<p class="l1"><b>${'⑴⑵⑶⑷⑸⑹'[i]}</b>${x.q}</p>`).join(''), f: p.a.map((x, i) => ['⑴⑵⑶⑷⑸⑹'[i] + ' ' + x.t, null, x.x, x.k, x.g]) })), ...(D.s || [])],
+  sogo: D => [...(D.w || []).map(p => ({ id: p.id, t: '理論　' + p.t, mins: Math.max(5, Math.round(p.a.reduce((n, x) => n + x.x.replace(/\*\*|（[^（）]*[法令則知]第?[^（）]*）/g, '').length, 0) / 30)), text: '<h3>答えること</h3>' + p.a.map((x, i) => `<p class="l1"><b>${'⑴⑵⑶⑷⑸⑹'[i]}</b>${x.q}</p>`).join(''), qs: p.a.map(x => x.q), f: p.a.map((x, i) => ['⑴⑵⑶⑷⑸⑹'[i] + ' ' + x.t, null, x.x, x.k, x.g]) })), ...(D.s || [])],
   r: (a, b, s = 1) => a + s * Math.floor(Math.random() * ((b - a) / s + 1)),                 // a から b までの数を、s 刻みで1つ選ぶ
   n: v => (v < 0 ? '△' : '') + Math.abs(v).toLocaleString('ja-JP'), yen: v => MK.n(v) + '円',
   // 仕訳の表。左の行・右の行は [科目, 金額] の列
