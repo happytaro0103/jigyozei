@@ -122,6 +122,7 @@ main:has(.sw){overflow-x:hidden;touch-action:pan-y pinch-zoom}
 .kk .ks span{display:inline-block;margin:0 14px 4px 0}.kk .ks b{position:static!important;font-weight:700;margin-right:5px}
 :is(#v,#ab) .kka label.in{flex-wrap:wrap}:is(#v,#ab) .kka label.in>span{flex:1 1 7em}:is(#v,#ab) .kka label.in input,:is(#v,#ab) .kka label.in select{flex:0 1 auto;width:min(12em,100%);margin-left:auto;min-width:0}:is(#v,#ab) label.in select:disabled{color:var(--text);opacity:1}select.good{border:2px solid var(--main)}select.ng{border:2px solid var(--ng)}
 .kh{margin:18px 0 8px;font-size:1rem;font-weight:700}
+.pre{white-space:pre-wrap;overflow-wrap:anywhere}.au span{display:block}.au b{color:var(--text)}#asheet.as-one #ab .wq{display:none}
 .go.tap{display:inline-flex;align-items:center;min-height:44px}
 details.src{padding-top:4px;padding-bottom:4px}.src ul{list-style:none;margin:0 0 10px;padding:0}.src li{padding:8px 0;border-top:1px solid var(--line);font-size:.9375rem;line-height:1.5}.src li>span{display:block;padding-left:1em}.src li>span a{display:inline-block;padding:7px 0;font-size:.875rem}
 .pn i{flex:0 1 18px}.pn .c{flex:0 1 40px}.pb{padding-top:4px}
