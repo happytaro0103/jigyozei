@@ -64,7 +64,7 @@ input.tg{border:2px solid var(--main);padding:3px 9px}
 /* 問題を解くときのボタン。問題の量で位置が変わらないように、下のメニューのすぐ上に固定する */
 #act{flex-shrink:0;padding:6px 16px 12px}#act>*{max-width:528px;margin:0 auto}#act h2{margin-bottom:6px;font-size:.8125rem;font-weight:400;color:var(--muted);text-align:center}#act .m{margin-bottom:6px;text-align:center}#act .btn{margin:0}#act>.btn{margin:0 auto}.new #act *,.new .opt{pointer-events:none}
 /* 一問一答：答えるまでは、選択肢を画面の下にそろえる */
-#v.ask{display:flex;flex-direction:column;min-height:100%;padding-bottom:14px}#v.ask .q{flex:1 0 auto}#v.ask .opt{flex:none}#v.ask .opt:nth-last-child(2){margin-bottom:0}
+#v.ask{display:flex;flex-direction:column;min-height:100%;padding-bottom:14px}#v.ask .q{flex:1 0 auto}#v.ask .opt{flex:none}#v.ask .opt:nth-last-child(2){margin-bottom:0}#v.ask #ex>.card:first-child{margin-top:8px}
 /* 計算問題の電卓。開いている間は、下のメニューを隠す */
 #den{flex-shrink:0;background:var(--card);border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom))}#den>div{max-width:536px;margin:0 auto}body.pad nav,body.pad #act{display:none}
 #den .top{display:flex;gap:6px;margin-bottom:6px}.lcd{flex:1;min-width:0;height:44px;text-align:right;padding-right:4px;white-space:nowrap;overflow:hidden}
@@ -124,3 +124,4 @@ main:has(.sw){overflow-x:hidden;touch-action:pan-y pinch-zoom}
 .kh{margin:18px 0 8px;font-size:1rem;font-weight:700}
 .go.tap{display:inline-flex;align-items:center;min-height:44px}
 details.src{padding-top:4px;padding-bottom:4px}.src ul{list-style:none;margin:0 0 10px;padding:0}.src li{padding:8px 0;border-top:1px solid var(--line);font-size:.9375rem;line-height:1.5}.src li>span{display:block;padding-left:1em}.src li>span a{display:inline-block;padding:7px 0;font-size:.875rem}
+.pn i{flex:0 1 18px}.pn .c{flex:0 1 40px}.pb{padding-top:4px}
