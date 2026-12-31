@@ -10,8 +10,8 @@
 <title>事業税</title>
 <link rel="icon" href="favicon.ico">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="app.css?v=fe468db323">
-<link rel="stylesheet" href="ans.css?v=c9fdc3201f">
+<link rel="stylesheet" href="app.css?v=94f0eab069">
+<link rel="stylesheet" href="ans.css?v=520f353685">
 <script>try{var k=(JSON.parse(localStorage.getItem('jigyozei'))||{}).look}catch(e){}
 try{var t=parseFloat(localStorage.getItem('bjTextScale'));if(t>=.85&&t<=1.8&&t!==1)document.documentElement.style.fontSize=t*100+'%'}catch(e){}
 document.documentElement.dataset.look=k==='a'||k==='b'?k:matchMedia('(prefers-color-scheme:dark)').matches?'b':'a'</script>
@@ -23,14 +23,15 @@ document.documentElement.dataset.look=k==='a'||k==='b'?k:matchMedia('(prefers-co
 <div id="side">
 <div id="act" hidden></div>
 <div id="den" role="group" aria-label="電卓" hidden><div>
-<div class="top"><div class="lcd"><span id="dm"></span><output id="dv">0</output></div><button class="btn" data-act="put">答えに入れる</button><button class="btn sub" data-act="pclose">閉じる</button></div>
+<div class="exl"><span id="dm"></span><span id="dx" aria-label="打った式"><span></span></span></div>
+<div class="top"><div class="lcd"><output id="dv">0</output></div><button class="btn" data-act="put">答えに入れる</button><button class="btn sub" data-act="pclose">閉じる</button></div>
 <div class="keys"><button data-act="key:MRC" aria-label="メモリーを呼び出す。続けて押すと消す" class="fn">MRC</button><button data-act="key:M−" aria-label="メモリーから引く" class="fn">M−</button><button data-act="key:M＋" aria-label="メモリーに足す" class="fn">M＋</button><button data-act="key:GT" aria-label="総合計" class="fn">GT</button><button data-act="key:税抜" class="fn">税抜</button><button data-act="key:税込" class="fn">税込</button><button data-act="key:7">7</button><button data-act="key:8">8</button><button data-act="key:9">9</button><button data-act="key:÷" aria-label="割る" class="op">÷</button><button data-act="key:%" aria-label="パーセント" class="fn">%</button><button data-act="key:√" aria-label="平方根" class="fn">√</button><button data-act="key:4">4</button><button data-act="key:5">5</button><button data-act="key:6">6</button><button data-act="key:×" aria-label="掛ける" class="op">×</button><button data-act="key:←" aria-label="1文字消す" class="fn">←</button><button data-act="key:±" aria-label="プラスとマイナスを入れかえる" class="fn">±</button><button data-act="key:1">1</button><button data-act="key:2">2</button><button data-act="key:3">3</button><button data-act="key:−" aria-label="引く" class="op">−</button><button data-act="key:C" aria-label="今の数字を消す" class="fn">C</button><button data-act="key:AC" aria-label="全部消す" class="fn">AC</button><button data-act="key:0">0</button><button data-act="key:00">00</button><button data-act="key:.">.</button><button data-act="key:＋" aria-label="足す" class="op">＋</button><button data-act="key:＝" aria-label="計算する" class="op">＝</button><button data-act="key:端数" aria-label="端数処理を切りかえる" class="fn">端数</button></div>
 </div></div>
 <div id="pal" role="group" aria-labelledby="ph" hidden><div><div class="hd"><h2 id="ph"></h2><button class="btn sub" data-act="clr">行を消す</button><button class="btn sub" data-act="pclose">閉じる</button></div><div class="ps"></div></div></div>
 </div>
 <nav aria-label="メニュー"><div><a href="#/home">ホーム</a><a href="#/learn">覚える</a><a href="#/solve">解く</a><a href="#/log">記録</a></div></nav>
 <dialog id="sheet" aria-labelledby="sh1"><div class="grab"><i></i><h2 id="sh1" tabindex="-1">設定</h2><button class="pill" data-act="shut">閉じる</button></div><div class="sb"></div></dialog>
-<script src="mk.js?v=bcb2fca7e0"></script>
+<script src="mk.js?v=a9475efd0e"></script>
 <script src="data/base.js?v=2397bbf731"></script>
 <script src="data/docs.js?v=4b2dcf4e85"></script>
 <script src="data/intro.js?v=fada77c78b"></script>
@@ -50,7 +51,7 @@ document.documentElement.dataset.look=k==='a'||k==='b'?k:matchMedia('(prefers-co
 <script src="data/k76s.js?v=fb36d8bb12"></script>
 <script src="data/k76.js?v=1da3acd9c2"></script>
 <script src="data/k75.js?v=af140075c1"></script>
-<script src="data/k74.js?v=6a2bf2da45"></script>
+<script src="data/k74.js?v=83573f3790"></script>
 <script src="data/k73.js?v=0cc5e00835"></script>
 <script src="data/k72.js?v=ffeebabbd9"></script>
 <script src="data/k71.js?v=c7521cd7f3"></script>
@@ -59,15 +60,15 @@ document.documentElement.dataset.look=k==='a'||k==='b'?k:matchMedia('(prefers-co
 <script src="data/m1.js?v=c8868c86d5"></script>
 <script src="data/m2.js?v=2e39178e59"></script>
 <script src="data/m3.js?v=490d653ce6"></script>
-<script src="exam.js?v=3d94f8423e"></script>
+<script src="exam.js?v=1e6aa3fb21"></script>
 <script src="pace.js?v=7cdc3386e3"></script>
-<script src="den.js?v=8e32a6694c"></script>
+<script src="den.js?v=3fd2524b3f"></script>
 <script src="doc.js?v=fe99a71180"></script>
 <script src="grade.js?v=12bb6ce498"></script>
-<script src="ans.js?v=40607a00c3"></script>
+<script src="ans.js?v=6fd8a0b240"></script>
 <script src="srs.js?v=ed306227b8"></script>
 <script src="clk.js?v=c5d44a0572"></script>
 <script src="toc.js?v=60dee4e38a"></script>
-<script src="app.js?v=d3845af3f9"></script>
+<script src="app.js?v=009ad52202"></script>
 </body>
 </html>
