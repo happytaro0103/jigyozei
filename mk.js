@@ -1,6 +1,6 @@
 // 中身のファイル（data/）が使う入れ物と道具。学習アプリで同じものを使う。index.html では、data/ のどのファイルよりも先に読み込む。
 //
-// data/base.js     DATA.sub 科目の名前と、この科目だけの文（site/data/base.js を見る）   DATA.fields 分野の一覧 { id, name, step:1 基礎・2 標準・3 応用, out:出題された回の数（なければ書かない） }
+// data/base.js     DATA.sub 科目の名前と、この科目だけの文（site/data/base.js を見る）   DATA.fields 分野の一覧 { id, name, step:1 基礎・2 標準・3 応用, out:出題された回の数（なければ書かない）, note:回数の代わりに出す文（出題範囲に入るが、出ていない分野など） }
 // data/intro.js    「はじめに」（形はそのファイルの先頭）
 // data/(分野).js   DATA.f.(分野の id) = { points, p, src, why, w, k, q, j, c, s }。points と p は必ず書く。使わない学び方は、書かなくてよい（画面にも出ない）
 //   points 要点        [[見出し, 中身（HTML）]]
