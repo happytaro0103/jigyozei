@@ -168,4 +168,22 @@ DATA.rank = { a: 5, b: 2, f: {
     ['', 'sosokuk10 sosokuq15 sosokuq16'],   // 10 審査請求
     ['', 'sosokuk11 sosokuq17'],   // 11 県の調査
   ]
+},
+// 資料から計算する総合問題の、中心になる論点（1〜3個。分野の id と、要点の番号）。いちばん高い重要度を使う。文で書く総合問題は、小問ごとの暗記カードの論点から自動で決まるので、ここには書かない
+s: {
+  shikumis1: 'shikumi2 shikumi3 shikumi4',
+  shotokus1: 'shotoku3 shotoku4 shotoku10',
+  shotokus2: 'shotoku4 shotoku7 shotoku10',
+  fukakachis1: 'fukakachi3 fukakachi6 fukakachi8',
+  shihons1: 'shihon2 shihon4 shihon6',
+  bunkatsus1: 'bunkatsu1 bunkatsu4 bunkatsu6',
+  bunkatsus2: 'fukakachi3 fukakachi4 bunkatsu4',
+  shunyus1: 'shunyu4 shunyu9',
+  shunyus2: 'shunyu2 shunyu8 shunyu9',
+  kokugais1: 'kokugai3 kokugai6 kokugai7',
+  kojins1: 'kojin4 kojin5 kojin6',
+  kojos1: 'kojo2 kojo5 kojo9',
+  fukas1: 'fuka3 fuka4 fuka5',
+  shinkokus1: 'shinkoku5 shinkoku9 bunkatsu5',
+  entais1: 'entai6 entai10 entai11'
 } };
